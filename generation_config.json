@@ -1,0 +1,31 @@
+{
+  "model": {
+    "base_model": "E:/dev/AIgent/kohya_ss/models/v1-5-pruned-emaonly.safetensors",
+    "lora_model": "E:/dev/AIgent/kohya_ss/outputs/chaotic_scribbles.safetensors",
+    "controlnet_model": null,
+    "device": "cuda",
+    "dtype": "float16"
+  },
+  "generation": {
+    "prompt": "an old man headicon,with white hair, game asset, scribbles",
+    "negative_prompt": "",
+    "steps": 23,
+    "guidance_scale": 7.7,
+    "width": 512,
+    "height": 512,
+    "seed": 206391565170978,
+    "lora_scale": 0.88,
+    "image_strength": 0.8,
+    "controlnet_conditioning_scale": 1.0
+  },
+  "output": {
+    "directory": "./imgs-output",
+    "file_prefix": "old_man_headicon"
+  },
+  "conditioning": {
+    "uv_mesh": null,
+    "control_image": null,
+    "mask_image": null,
+    "reference_image": null
+  }
+}
