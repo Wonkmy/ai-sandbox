@@ -2,11 +2,26 @@ generation_config.json 推荐配置示例
 
 新的结构说明
 
-- generation_config.json 仍然是唯一配置入口。
+- generation_config.json 是推理配置入口。
+- train_config.json 是训练配置入口。
 - model.family 用来选择模型家族，可选值：sd15、sdxl、sd35、flux。
 - runtime.offline 用来控制是否强制只走本地缓存和本地文件。
 - main.py 是主入口，会根据 model.family 自动分发到对应管线文件。
-- test.py 现在是兼容入口，内部转到 main.py。
+- train_main.py 是训练入口，会根据 model.family 自动分发到对应训练脚本。
+- test.py 现在是交互入口：输入 1 走训练，输入 2 走推理。
+
+训练模式说明
+
+- 当前项目内置了 SD1.5 和 SDXL 的训练命令包装。
+- train_config.json 里最关键的是这几个字段：
+	model.family
+	model.base_model
+	model.kohya_root
+	data.train_data_dir
+	output.output_dir
+- 训练本体仍然依赖 kohya_ss，当前代码会去调用 kohya_ss 里的 sd-scripts。
+- 如果你选择 sd35 或 flux 训练，当前代码会直接给出未接入提示，不会假装开始训练。
+- 首次使用前，请先把 train_config.json 里的路径改成你自己的真实路径。
 
 离线模式说明
 

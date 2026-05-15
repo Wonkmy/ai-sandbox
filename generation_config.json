@@ -1,7 +1,7 @@
 {
   "model": {
     "family": "sd15",
-    "base_model": "E:/dev/AIgent/kohya_ss/models/GameIcons3D.safetensors",
+    "base_model": "E:/dev/AIgent/kohya_ss/models/v1-5-pruned-emaonly.safetensors",
     "lora_model": "E:/dev/AIgent/kohya_ss/outputs/humanavatar.safetensors",
     "controlnet_model": null,
     "device": "cuda",
@@ -10,7 +10,7 @@
   "generation": {
     "prompt": "a human avatar,old man,no backgroud, game asset, humanavatar,high quality",
     "negative_prompt": "",
-    "steps": 23,
+    "steps": 50,
     "guidance_scale": 7.7,
     "width": 512,
     "height": 512,
@@ -21,7 +21,7 @@
   },
   "output": {
     "directory": "./imgs-output",
-    "file_prefix": "old_man_avatar"
+    "file_prefix": "old_man_avatar88"
   },
   "runtime": {
     "offline": false
