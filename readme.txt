@@ -6,9 +6,11 @@ generation_config.json 推荐配置示例
 - train_config.json 是训练配置入口。
 - model.family 用来选择模型家族，可选值：sd15、sdxl、sd35、flux。
 - runtime.offline 用来控制是否强制只走本地缓存和本地文件。
-- main.py 是主入口，会根据 model.family 自动分发到对应管线文件。
-- train_main.py 是训练入口，会根据 model.family 自动分发到对应训练脚本。
-- test.py 现在是交互入口：输入 1 走训练，输入 2 走推理。
+- generators/ 下面收纳了所有推理代码：配置解析、运行时设置、路由、共享工具、各模型家族生成器。
+- trainers/ 下面收纳了所有训练代码：训练配置解析、训练路由、共享命令拼装、各模型家族训练器。
+- test.py 现在是根目录唯一的交互入口：输入 1 走训练，输入 2 走推理。
+- 推理实际入口在 generators/app.py。
+- 训练实际入口在 trainers/app.py。
 
 训练模式说明
 

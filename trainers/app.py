@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from train_config import load_train_config, validate_train_config
-from train_router import build_command_preview, run_training
+from trainers.config import load_train_config, validate_train_config
+from trainers.router import build_command_preview, run_training
 
-TRAIN_CONFIG_PATH = Path(__file__).with_name("train_config.json")
+TRAIN_CONFIG_PATH = Path(__file__).resolve().parent.parent / "train_config.json"
 
 
 def run(config_path: Path = TRAIN_CONFIG_PATH) -> None:

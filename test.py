@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from main import run
-from train_main import run as run_training
+from generators.app import run
+from trainers.app import run as run_training
 
 
 def choose_mode() -> str:

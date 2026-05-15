@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from train_config import TrainConfig
+from trainers.config import TrainConfig
 
 
 def resolve_kohya_python(config: TrainConfig) -> str:

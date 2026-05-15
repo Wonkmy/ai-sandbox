@@ -4,12 +4,12 @@ from pathlib import Path
 
 from huggingface_hub.errors import LocalEntryNotFoundError
 
-from config import load_config, validate_config
-from pipeline_common import build_output_path
-from router import generate_image
-from runtime import configure_runtime
+from generators.common import build_output_path
+from generators.config import load_config, validate_config
+from generators.router import generate_image
+from generators.runtime import configure_runtime
 
-CONFIG_PATH = Path(__file__).with_name("generation_config.json")
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "generation_config.json"
 
 
 def run(config_path: Path = CONFIG_PATH) -> Path:

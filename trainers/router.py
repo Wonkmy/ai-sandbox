@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from train_config import SUPPORTED_FAMILIES, TrainConfig
+from trainers.config import SUPPORTED_FAMILIES, TrainConfig
 
 
 def build_command_preview(config: TrainConfig) -> list[str]:

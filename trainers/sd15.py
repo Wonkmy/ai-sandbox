@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from train_config import TrainConfig
 from trainers.common import launch_training, run_command
+from trainers.config import TrainConfig
 
 
 def build_command(config: TrainConfig) -> list[str]:

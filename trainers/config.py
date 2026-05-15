@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from config import FAMILY_ALIASES, SUPPORTED_FAMILIES, resolve_config_path
+from generators.config import FAMILY_ALIASES, SUPPORTED_FAMILIES, resolve_config_path
 
 
 @dataclass

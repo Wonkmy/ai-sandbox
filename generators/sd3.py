@@ -8,8 +8,8 @@ from diffusers import (
     StableDiffusion3Pipeline,
 )
 
-from config import AppConfig, has_control_input, has_mask_image, has_reference_image
-from pipeline_common import apply_lora, conditioning_images, local_only_kwargs, resolve_torch_dtype, shared_generation_kwargs
+from generators.common import apply_lora, conditioning_images, local_only_kwargs, resolve_torch_dtype, shared_generation_kwargs
+from generators.config import AppConfig, has_control_input, has_mask_image, has_reference_image
 
 
 def choose_pipeline_class(config: AppConfig):

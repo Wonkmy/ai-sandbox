@@ -7,7 +7,7 @@ import torch
 from PIL import Image
 from safetensors import safe_open
 
-from config import AppConfig, control_source_path
+from generators.config import AppConfig, control_source_path
 
 DTYPE_MAP = {
     "float16": torch.float16,

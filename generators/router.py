@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from config import AppConfig, SUPPORTED_FAMILIES
+from generators.config import AppConfig, SUPPORTED_FAMILIES
 
 
 def generate_image(config: AppConfig):
