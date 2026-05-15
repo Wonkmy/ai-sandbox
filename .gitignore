@@ -1,1 +1,15 @@
 /2026310
+
+# Python environments
+.venv/
+.python-portable/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Generated outputs
+imgs-output/
+generation_config.offline-test.json
