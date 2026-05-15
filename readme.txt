@@ -1,5 +1,39 @@
 generation_config.json 推荐配置示例
 
+新的结构说明
+
+- generation_config.json 仍然是唯一配置入口。
+- model.family 用来选择模型家族，可选值：sd15、sdxl、sd35、flux。
+- runtime.offline 用来控制是否强制只走本地缓存和本地文件。
+- main.py 是主入口，会根据 model.family 自动分发到对应管线文件。
+- test.py 现在是兼容入口，内部转到 main.py。
+
+离线模式说明
+
+- runtime.offline = false：允许在缺少配置或缓存时联网补齐。
+- runtime.offline = true：强制只读本地文件和本地缓存，不允许联网。
+- 如果离线模式下缺少必要缓存，控制台会提示你先把 runtime.offline 改回 false，联网补齐一次后再切回 true。
+
+最小推荐模型配置
+
+{
+	"model": {
+		"family": "sd15",
+		"base_model": "E:/models/your-model.safetensors",
+		"lora_model": "E:/models/your-lora.safetensors",
+		"controlnet_model": null,
+		"device": "cuda",
+		"dtype": "float16"
+	}
+}
+
+模型家族选择建议
+
+- sd15：最稳，最省显存，最适合本地快速出图。
+- sdxl：画质更好，显存需求更高。
+- sd35：适合 SD3.5 单文件本地模型；当前项目支持 txt2img、img2img、inpaint，以及 txt2img ControlNet。
+- flux：适合 FLUX 单文件本地模型；支持 txt2img、img2img、inpaint、ControlNet。
+
 conditioning 下面这 4 个字段，本质上都是图片路径：
 
 - uv_mesh
